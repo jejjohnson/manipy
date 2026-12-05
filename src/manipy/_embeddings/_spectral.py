@@ -10,7 +10,7 @@ $$
 with $S_i$ the selection of the point's neighbourhood $\mathcal N_i$ and
 $G_i$ an $m \times m$ block, and the embedding is the eigenvectors of the
 smallest eigenvalues of $M$ after the $\mathbf 1$ direction. `alignment_operator`
-assembles $M$ as a `gaussx.SparseOperator`; `smallest_eigpairs` solves it.
+assembles $M$ as a `gaussx_linalg.SparseOperator`; `smallest_eigpairs` solves it.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from __future__ import annotations
 from typing import Literal
 
 import einx
-import gaussx as gx
+import gaussx_linalg
 import jax
 import jax.numpy as jnp
 import lineax as lx
@@ -34,7 +34,7 @@ EIGEN_SOLVERS = ("dense", "arpack")
 
 def alignment_operator(
     index: Int[Array, "N m"], blocks: Float[Array, "N m m"], n_nodes: int
-) -> gx.SparseOperator:
+) -> gaussx_linalg.SparseOperator:
     """$M = \\sum_i S_i^\\top G_i S_i$ as a sparse operator.
 
     Args:
@@ -51,7 +51,7 @@ def alignment_operator(
     rows = einx.id("N a -> (N a b)", idx, b=m)
     cols = einx.id("N b -> (N a b)", idx, a=m)
     values = einx.id("N a b -> (N a b)", blocks)
-    return gx.SparseOperator.from_coo(
+    return gaussx_linalg.SparseOperator.from_coo(
         rows,
         cols,
         values,
@@ -64,12 +64,12 @@ def alignment_operator(
 # pattern's rows / cols and the values are the full matrix.
 
 
-def _to_scipy(M: gx.SparseOperator) -> sp.csr_matrix:
+def _to_scipy(M: gaussx_linalg.SparseOperator) -> sp.csr_matrix:
     values = np.asarray(M.values)
     return sp.csr_matrix((values, (M.pattern.rows, M.pattern.cols)), M.pattern.shape)
 
 
-def _gershgorin(M: gx.SparseOperator) -> Float[Array, ""]:
+def _gershgorin(M: gaussx_linalg.SparseOperator) -> Float[Array, ""]:
     absrow = jax.ops.segment_sum(
         jnp.abs(M.values),
         jnp.asarray(M.pattern.rows),
@@ -79,7 +79,7 @@ def _gershgorin(M: gx.SparseOperator) -> Float[Array, ""]:
 
 
 def residuals(
-    M: gx.SparseOperator, lam: Float[Array, " n"], U: Float[Array, "N n"]
+    M: gaussx_linalg.SparseOperator, lam: Float[Array, " n"], U: Float[Array, "N n"]
 ) -> Float[Array, " n"]:
     """$\\|M u_k - \\lambda_k u_k\\|$ for each column of ``U``."""
     MU = jax.vmap(M.mv, in_axes=1, out_axes=1)(U)
@@ -88,7 +88,7 @@ def residuals(
 
 
 def _drop_constant(
-    M: gx.SparseOperator, U: Float[Array, "N k"]
+    M: gaussx_linalg.SparseOperator, U: Float[Array, "N k"]
 ) -> tuple[Float[Array, " n"], Float[Array, "N n"]]:
     """Rayleigh-Ritz on the part of ``span(U)`` orthogonal to $\\mathbf 1$.
 
@@ -112,7 +112,7 @@ def _drop_constant(
 
 
 def smallest_eigpairs(
-    M: gx.SparseOperator,
+    M: gaussx_linalg.SparseOperator,
     n_components: int,
     *,
     solver: EigenSolver = "dense",
@@ -132,7 +132,7 @@ def smallest_eigpairs(
 
     No Lanczos option: the bottom of these spectra is clustered (gaps of
     $\\sim 10^{-7} c$ on a swiss roll), so Lanczos on the flipped operator
-    $cI - M$ (`gaussx.eig` with ``rank=``) only converges with a Krylov
+    $cI - M$ (`gaussx_linalg.eig` with ``rank=``) only converges with a Krylov
     space close to $N$, where it is unreliable (gaussx#649).
 
     $c$ is the Gershgorin bound on $\\lambda_{\\max}(M)$. ``"arpack"``

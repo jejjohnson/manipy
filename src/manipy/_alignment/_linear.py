@@ -23,7 +23,7 @@ from typing import Literal
 
 import einx
 import equinox as eqx
-import gaussx as gx
+import gaussx_linalg
 import jax.numpy as jnp
 import kernellib as kl
 import lineax as lx
@@ -248,7 +248,7 @@ class ManifoldAlignment(eqx.Module):
             tagged = lx.positive_semidefinite_tag  # positive definite: Cholesky
         A = 0.5 * (A + einx.id("a b -> b a", A))
         B = 0.5 * (B + einx.id("a b -> b a", B))
-        eigenvalues, F = gx.eigh_generalized(
+        eigenvalues, F = gaussx_linalg.eigh_generalized(
             lx.MatrixLinearOperator(A, lx.symmetric_tag),
             lx.MatrixLinearOperator(B, tagged),
             rank=self.n_components,

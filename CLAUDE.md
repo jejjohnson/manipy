@@ -33,7 +33,7 @@ code to copy: several of its modules never ran.
 - **manipy never imports `numpyro` or pyrox.** `import manipy` must load neither (`tests/test_imports.py` enforces it).
 - **The core never imports scikit-learn.** scikit-learn appears only in the adapter subpackage `manipy.sklearn` (extra `manipy-jax[sklearn]`), which wraps core objects in scikit-learn's estimator API and is never imported from the core. `import manipy` must not load `sklearn`.
 - Optional extras (`neighbors`, `data`) are imported inside the function that needs them, only when chosen. `pooch`, `scipy.io` and pynndescent never load on `import manipy`.
-- **kernellib and gaussx are pinned by git tag** in `[tool.uv.sources]` until they are on PyPI, with a matching `>=` floor in `dependencies`. kernellib pins its own gaussx; `[tool.uv] override-dependencies` keeps one gaussx for the whole resolve. Bump the kernellib tag, the gaussx tag and the override together.
+- **kernellib and gaussx are pinned by git tag** in `[tool.uv.sources]` until they are on PyPI, with a matching `>=` floor in `dependencies`. gaussx is declared as the one split package manipy imports from, `gaussx-linalg`, at the tag `gaussx-v0.10.0` that kernellib's own pin also names, so no override is needed. Bump the kernellib tag and the gaussx tag together.
 
 ## Common Commands
 

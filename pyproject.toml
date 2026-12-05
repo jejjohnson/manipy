@@ -31,8 +31,8 @@ dependencies = [
     # kernellib and gaussx are not on PyPI yet; [tool.uv.sources] resolves
     # their release tags from GitHub. The `>=` floors are what a PyPI release
     # will satisfy later.
-    "kernellib>=0.0.18",
-    "gaussx>=0.6.5",
+    "kernellib>=0.0.24",
+    "gaussx-linalg>=0.10.0",
 ]
 
 [project.optional-dependencies]
@@ -86,18 +86,11 @@ docs = [
     "pygments>=2.20.0,<2.22",
 ]
 
-[tool.uv]
-# kernellib's own `[tool.uv.sources]` pins gaussx to an older git tag, which
-# conflicts with the tag pinned here; the override keeps one gaussx. Move it in
-# step with the gaussx source below, and drop it once kernellib's pin catches up.
-override-dependencies = [
-    "gaussx @ git+https://github.com/jejjohnson/gaussx.git@v0.6.5",
-]
-
 [tool.uv.sources]
 # Not yet on PyPI; resolve the release tags from GitHub.
-kernellib = { git = "https://github.com/jejjohnson/kernellib.git", tag = "v0.0.18" }
-gaussx = { git = "https://github.com/jejjohnson/gaussx.git", tag = "v0.6.5" }
+kernellib = { git = "https://github.com/jejjohnson/kernellib.git", tag = "v0.0.24" }
+# Every gaussx package names the same tag, gaussx-v0.10.0.
+gaussx-linalg = { git = "https://github.com/jejjohnson/gaussx.git", tag = "gaussx-v0.10.0", subdirectory = "packages/gaussx-linalg" }
 
 [build-system]
 requires = ["hatchling"]

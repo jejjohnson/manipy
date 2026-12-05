@@ -26,7 +26,7 @@ Y_ltsa = (
 ```
 
 The neighbours come from kernellib's `nearest_neighbors`; the per-point
-problems are `vmap`-ped; $M$ is a `gaussx.SparseOperator`.
+problems are `vmap`-ped; $M$ is a `gaussx_linalg.SparseOperator`.
 
 ## Formulation
 
@@ -138,7 +138,7 @@ $\|Mu - \lambda u\| \le \sqrt{\varepsilon}\, c$, or `fit` raises.
 
 There is no Lanczos option. The bottom of an LLE spectrum is clustered: on
 a 400-point swiss roll $c \approx 6$ and the wanted eigenvalues are
-$10^{-7}$–$10^{-6}$. Lanczos on the flipped $cI - M$ (`gaussx.eig` with
+$10^{-7}$–$10^{-6}$. Lanczos on the flipped $cI - M$ (`gaussx_linalg.eig` with
 `rank=r`) leaves residuals of $10^{-3}$ at $r = 100$ and $10^{-5}$ at
 $r = 300$, and is only accurate at $r \approx N$, the regime where gaussx's
 Lanczos is unreliable
