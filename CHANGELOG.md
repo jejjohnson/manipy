@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/jejjohnson/manipy/compare/v0.1.0...v0.1.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** declare gaussx-linalg in place of gaussx ([#56](https://github.com/jejjohnson/manipy/issues/56)) ([d82395c](https://github.com/jejjohnson/manipy/commit/d82395ce1971ae134a3942a4c73bee3f3a49d721)), closes [#55](https://github.com/jejjohnson/manipy/issues/55)
+
 ## 0.1.0 (2026-10-09)
 
 
