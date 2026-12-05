@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import einx
-import gaussx as gx
+import gaussx_linalg
 import jax
 import jax.numpy as jnp
 import kernellib as kl
@@ -115,7 +115,7 @@ def test_lanczos_residual_check_raises(roll, monkeypatch) -> None:
         U = jnp.linalg.qr(jax.random.normal(key, (N, rank)))[0]
         return jnp.linspace(1.0, 0.0, rank), U
 
-    monkeypatch.setattr(gx, "eig", wrong)
+    monkeypatch.setattr(gaussx_linalg, "eig", wrong)
     with pytest.raises(RuntimeError, match="lanczos"):
         manipy.DiffusionMaps(eigen_solver="lanczos").fit(roll)
 

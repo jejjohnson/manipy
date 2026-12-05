@@ -19,7 +19,7 @@ Z_test = ma.transform(X_aviris_scene, domain=1)  # the other sensor, same space
 
 The graphs come from [kernellib](https://jejjohnson.github.io/kernellib/)
 (`knn_graph`, `spatial_spectral_graph`, `grid_graph`) and the eigenproblem
-is solved by `gaussx.eigh_generalized`. manipy does not re-export either.
+is solved by `gaussx_linalg.eigh_generalized`. manipy does not re-export either.
 
 ## Formulation
 

@@ -16,7 +16,7 @@ constant one:
 - **LTSA** (Zhang & Zha, 2004): the projection onto the complement of each
   neighbourhood's (centred) tangent space.
 
-The per-point problems are ``vmap``-ped; $M$ is a `gaussx.SparseOperator`.
+The per-point problems are ``vmap``-ped; $M$ is a `gaussx_linalg.SparseOperator`.
 """
 
 from __future__ import annotations
@@ -180,7 +180,7 @@ class LocallyLinearEmbedding(eqx.Module):
     For each point $x_i$ with neighbours $\mathcal N_i$ (its $k$ nearest,
     from `kernellib.nearest_neighbors`), a block $G_i$ on $(i, \mathcal N_i)$
     (LLE, MLLE) or on $\mathcal N_i$ (HLLE, LTSA) is summed into
-    $M = \sum_i S_i^\top G_i S_i$, a `gaussx.SparseOperator`:
+    $M = \sum_i S_i^\top G_i S_i$, a `gaussx_linalg.SparseOperator`:
 
     - ``"standard"`` (Roweis & Saul, 2000): $G_i = v_i v_i^\top$ with
       $v_i = (1, -w_i)$ and $w_i$ the reconstruction weights,

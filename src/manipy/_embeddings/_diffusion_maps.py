@@ -22,7 +22,7 @@ from typing import Literal
 
 import einx
 import equinox as eqx
-import gaussx as gx
+import gaussx_linalg
 import jax
 import jax.numpy as jnp
 import kernellib as kl
@@ -101,7 +101,7 @@ class DiffusionMaps(eqx.Module):
         bandwidth: Heat-kernel width $\sigma$ (``kernel=None`` only);
             ``None`` for the median heuristic.
         eigen_solver: ``"dense"`` (``eigh``, exact) or ``"lanczos"``
-            (`gaussx.eig` with ``rank`` well below $N$, residual-checked).
+            (`gaussx_linalg.eig` with ``rank`` well below $N$, residual-checked).
         neighbors_backend: ``"exact"``, ``"pynndescent"`` or ``"sklearn"``.
         random_state: Seed for approximate neighbours and Lanczos.
         embedding: $\Psi_t$, ``(N, n_components)``; ``None`` before `fit`.
@@ -225,7 +225,7 @@ class DiffusionMaps(eqx.Module):
             wa = graph.weights * iq[s] * iq[r]
             d = jax.ops.segment_sum(wa, s, N) + jax.ops.segment_sum(wa, r, N)
             isd = 1.0 / jnp.sqrt(d)
-            operator = gx.SparseOperator.from_coo(
+            operator = gaussx_linalg.SparseOperator.from_coo(
                 s, r, wa * isd[s] * isd[r], (N, N), symmetric=True
             )
 
@@ -260,7 +260,7 @@ class DiffusionMaps(eqx.Module):
         tol = jnp.sqrt(jnp.finfo(A.in_structure().dtype).eps)
         rank = min(N // 2, max(20 * k, 100))
         while True:
-            mu, U = gx.eig(A, rank=rank, key=jax.random.key(seed))
+            mu, U = gaussx_linalg.eig(A, rank=rank, key=jax.random.key(seed))
             order = jnp.argsort(-mu)[:k]
             lam, U = mu[order], U[:, order]
             AU = jax.vmap(A.mv, in_axes=1, out_axes=1)(U)

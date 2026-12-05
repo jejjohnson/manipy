@@ -57,7 +57,7 @@ up to constants, with $p = e^{-U}$ the sampling density.
 
 **Eigenpairs through the symmetric conjugate.** $P$ is similar to
 $A = D_d^{-1/2} K^{(\alpha)} D_d^{-1/2} = D_d^{1/2} P D_d^{-1/2}$, which is
-symmetric (dense, or a `gaussx.SparseOperator` on the graph). If
+symmetric (dense, or a `gaussx_linalg.SparseOperator` on the graph). If
 $A\phi_k = \lambda_k\phi_k$ with $1 = \lambda_0 > \lambda_1 \ge \dots$, the
 right eigenvectors of $P$ are
 
@@ -87,7 +87,7 @@ the diffusion distance (checked exactly in the tests). Larger $t$ shrinks
 the fast-decaying coordinates, which makes the embedding coarser.
 
 **Eigensolvers.** `"dense"`: `eigh` of $A$, exact. `"lanczos"`:
-`gaussx.eig(A, rank=r)` with $r = \min(N/2, \max(20(n+1), 100))$, well below
+`gaussx_linalg.eig(A, rank=r)` with $r = \min(N/2, \max(20(n+1), 100))$, well below
 $N$, because gaussx's Lanczos is unreliable when the rank is close to $N$
 ([gaussx#649](https://github.com/jejjohnson/gaussx/issues/649)). Every pair
 must satisfy $\|A\phi - \lambda\phi\| \le \sqrt{\varepsilon_{\text{mach}}}$
@@ -104,7 +104,7 @@ fit(X):
            | k on the edges of knn_graph(X, n_neighbors, ensure_connected)
     q      ← K 1;   K_α ← q^{−α} ∘ K ∘ q^{−α};   d ← K_α 1
     A      ← d^{−1/2} ∘ K_α ∘ d^{−1/2}               (symmetric)
-    (λ, φ) ← top n+1 eigenpairs of A (eigh | gaussx.eig, rank-doubling, residual check)
+    (λ, φ) ← top n+1 eigenpairs of A (eigh | gaussx_linalg.eig, rank-doubling, residual check)
     drop (λ_0 = 1, φ_0 ∝ √d)
     ψ      ← √(Σ d) · φ / √d                         (π-orthonormal, signs fixed)
     return Ψ_t = ψ · λ^t,  λ,  ψ,  q
