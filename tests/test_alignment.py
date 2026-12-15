@@ -313,6 +313,7 @@ def test_wang_accepts_mu_above_one(three_domains) -> None:
     assert ma.fit(X, y).eigenvalues is not None
 
 
+@pytest.mark.slow
 def test_invalid_fit_inputs(three_domains) -> None:
     X, y = three_domains
     ma = manipy.ManifoldAlignment(n_components=2, n_neighbors=K)
