@@ -13,7 +13,7 @@ eigenmaps, kernel PCA, kernel methods) and
 non-spectral-graph embeddings (Isomap, the LLE family, diffusion maps),
 out-of-sample extension, HSI workflows, embedding-quality and classification
 metrics, dataset loaders, and scikit-learn adapters. Built with Python 3.12+,
-uv, pytest, mystmd, and MkDocs.
+uv, pytest, mystmd, and Zensical.
 
 The PyPI distribution is **`manipy-jax`** (`manipy` is taken by an unrelated
 project); the import package is `manipy`.
@@ -38,16 +38,16 @@ code to copy: several of its modules never ran.
 ## Common Commands
 
 ```bash
-make install              # Install all deps (uv sync --all-groups) + pre-commit hooks
-make test                 # The unit tier: unmarked tests and doctests (no coverage)
-make test-docs            # The tests that read a README, a page or a notebook
-make test-extended        # The slow and integration tests (CI runs them after the merge)
-make test-all             # Every tier
-make format               # Auto-fix: ruff format . && ruff check --fix .
-make lint                 # Lint code: ruff check .
-make typecheck            # Type check: ty check src/manipy scripts
-make precommit            # Run pre-commit on all files
-make docs-serve           # Build the docs, then serve them locally
+uv run poe install              # Install all deps (uv sync --all-groups) + pre-commit hooks
+uv run poe test                 # The unit tier: unmarked tests and doctests (no coverage)
+uv run poe test-docs            # The tests that read a README, a page or a notebook
+uv run poe test-extended        # The slow and integration tests (CI runs them after the merge)
+uv run poe test-all             # Every tier
+uv run poe format               # Auto-fix: ruff format . && ruff check --fix .
+uv run poe lint                 # Lint code: ruff check .
+uv run poe typecheck            # Type check: ty check src/manipy scripts
+uv run poe precommit            # Run pre-commit on all files
+uv run poe docs-serve           # Build the docs, then serve them locally
 ```
 
 ### Running a single test
@@ -72,11 +72,11 @@ uv run --group typecheck ty check src/manipy scripts  # Typecheck
 ### Building the docs
 
 ```bash
-make docs        # what CI runs: builds both halves and verifies every link
-make docs-api    # API reference only — fast, and needs no Node
+uv run poe docs        # what CI runs: builds both halves and verifies every link
+uv run poe docs-api    # API reference only — fast, and needs no Node
 ```
 
-See the [Documentation](#documentation) section below; `mkdocs build` alone
+See the [Documentation](#documentation) section below; `zensical build` alone
 covers only the API half.
 
 ## Architecture
@@ -129,7 +129,7 @@ The tiers, their names and the workflows are the same in every repository of the
 | Push to main, or `gh workflow run ci.yml --ref <branch>` | unit, docs, slow, integration |
 | Weekly (`full-tests.yml`) | all, on the lowest and the newest Python |
 
-Coverage of the unit tier is gated by `fail_under` in `pyproject.toml`, a ratchet that is never lowered to make a PR pass; locally, `make test-cov` runs every tier with coverage. A failure on main files an issue labelled `ci-failure`, and the next run that passes the same tests closes it. `uv run --script .github/scripts/ci.py plan origin/main` shows what a branch would run. What differs from other repositories goes in `[tool.geostack.ci]` in `pyproject.toml`; `ci.yml` and the `ci*.py` scripts are synced from pypackage_template and are never edited here.
+Coverage of the unit tier is gated by `fail_under` in `pyproject.toml`, a ratchet that is never lowered to make a PR pass; locally, `uv run poe test-cov` runs every tier with coverage. A failure on main files an issue labelled `ci-failure`, and the next run that passes the same tests closes it. `uv run --script .github/scripts/ci.py plan origin/main` shows what a branch would run. What differs from other repositories goes in `[tool.geostack.ci]` in `pyproject.toml`; `ci.yml` and the `ci*.py` scripts are synced from pypackage_template and are never edited here.
 
 ## Tests That Assert On Random Draws
 
@@ -144,12 +144,12 @@ The docs are built by **two tools** and deployed as one site — see
 | Half | Tool | Source | Deployed at |
 |---|---|---|---|
 | Prose — home, guides, notebooks, roadmap pointer | mystmd | `docs/*.md`, `docs/guide/`, `docs/notebooks/`, `docs/roadmap/` | `/` |
-| API reference | MkDocs + mkdocstrings | `docs/api/` | `/reference/` |
+| API reference | Zensical + mkdocstrings | `docs/api/` | `/reference/` |
 
 ```bash
-make docs          # build both halves, assemble into public/, verify links
-make docs-api      # API reference only (fast; no Node needed)
-make docs-serve    # build, then serve the assembled site at :8000
+uv run poe docs          # build both halves, assemble into public/, verify links
+uv run poe docs-api      # API reference only (fast; no Node needed)
+uv run poe docs-serve    # build, then serve the assembled site at :8000
 ```
 
 `scripts/build_docs.py` orchestrates this. It serves the freshly built

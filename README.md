@@ -44,9 +44,9 @@ For development:
 ```bash
 git clone https://github.com/jejjohnson/manipy.git
 cd manipy
-make install     # uv sync --all-groups + pre-commit hooks
-make test        # fast tier
-make docs        # needs mystmd: npm install -g mystmd
+uv run poe install     # uv sync --all-groups + pre-commit hooks
+uv run poe test        # fast tier
+uv run poe docs        # needs mystmd: npm install -g mystmd
 ```
 
 The scikit-learn adapters need the optional extra, `manipy-jax[sklearn]`; the
