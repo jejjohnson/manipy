@@ -102,6 +102,7 @@ def _match_signs(F: np.ndarray, G: np.ndarray) -> np.ndarray:
 # -- class graphs --------------------------------------------------------------
 
 
+@pytest.mark.slow
 def test_closed_form_class_terms_match_dense(three_domains) -> None:
     X, y = three_domains
     domains = make_domains(X, y, n_neighbors=K, weighting="heat", bandwidth=None)
@@ -305,12 +306,14 @@ def test_invalid_configuration(kwargs: dict, match: str) -> None:
         manipy.ManifoldAlignment(**kwargs)
 
 
+@pytest.mark.slow
 def test_wang_accepts_mu_above_one(three_domains) -> None:
     X, y = three_domains
     ma = manipy.ManifoldAlignment(method="wang", mu=2.0, n_components=2, n_neighbors=K)
     assert ma.fit(X, y).eigenvalues is not None
 
 
+@pytest.mark.slow
 def test_invalid_fit_inputs(three_domains) -> None:
     X, y = three_domains
     ma = manipy.ManifoldAlignment(n_components=2, n_neighbors=K)

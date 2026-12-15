@@ -86,6 +86,7 @@ def test_embedding_is_orthonormal_and_centred(roll) -> None:
     np.testing.assert_allclose(einx.sum("[N] n", Y), 0.0, atol=1e-6)
 
 
+@pytest.mark.slow
 def test_residual_check_raises(roll) -> None:
     idx = kl.nearest_neighbors(roll[:30], 4).indices
     blocks = _lle._standard_blocks(roll[:30], idx, 1e-3)
