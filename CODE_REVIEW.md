@@ -260,7 +260,7 @@ def calculate_score(items: list[Item]) -> float:
 - **einx everywhere**: every dense-array contraction, transpose, reshape, axis reduction and inserted-axis broadcast goes through `einx` (only lineax operators are exempt). Flag `jnp.einsum`, `.T`, `.reshape`, `axis=`, `[:, None]` and `[None, :]` in the diff.
 - **Public API**: new exports are added to `__all__` (sorted per `tests/test_public_api.py`), to `SUBMODULES` when they are modules, and to an API page under `docs/api/`.
 - **Tests**: `slow` / `integration` markers on expensive and end-to-end tests; random draws pinned to a key unless the test is about sampling behaviour; doctests that run for over a second are listed in `_SLOW_DOCTESTS`.
-- **Docs**: every API page and notebook has the formulation matched to the code, pseudocode, and verified references; links resolve under `make docs`.
+- **Docs**: every API page and notebook has the formulation matched to the code, pseudocode, and verified references; links resolve under `uv run poe docs`.
 - **Legacy code**: nothing is copied from the 2018 `manilearn/` code (`legacy` branch); it is a numerical reference only.
 
 ---

@@ -42,7 +42,7 @@ uv add "manipy-jax @ git+https://github.com/jejjohnson/manipy.git"
 ```bash
 git clone https://github.com/jejjohnson/manipy.git
 cd manipy
-make install
+uv run poe install
 ```
 :::
 ::::
