@@ -60,8 +60,7 @@ manipy.__version__  # "0.0.0"
 
 ## Development
 
-See [CLAUDE.md](CLAUDE.md) for the package layout, conventions and test tiers,
-[AGENTS.md](AGENTS.md) for standing agent instructions, and
+See [AGENTS.md](AGENTS.md) for the package layout, conventions and test tiers, and
 [CONTRIBUTING.md](CONTRIBUTING.md). Commit messages follow
 [Conventional Commits](https://www.conventionalcommits.org/).
 

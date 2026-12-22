@@ -39,7 +39,7 @@
   - changed-files:
     - any-glob-to-any-file: "src/**"
 
-# --- Layer scopes — mirror the one-way dependency chain in CLAUDE.md -------
+# --- Layer scopes — mirror the one-way dependency chain in AGENTS.md -------
 #
 #   layer:0-foundations  datasets, metrics, HSI image helpers — no manipy dependencies
 #   layer:1-methods      alignment, embeddings, out-of-sample — depend on layer 0
